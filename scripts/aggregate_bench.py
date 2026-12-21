@@ -33,19 +33,20 @@ OUT = ROOT / "results" / "bench_metrics.json"
 # "DANG" is AdaPolyp (the project's working name; R2-b in the logs), V12-b / R2-c the decoder variants of Table 8.
 GROUPS = {
     "PraNet": ["2709562b"],
-    "Polyp-PVT": ["48489f3c", "7b7d6418", "e41198e5"],                 # 99 epochs: A100 (fp32)
+    "Polyp-PVT": ["8d12aafd", "8ec0b1a9", "bf3d0547", "cf71ed4a", "b07ab82e"],  # one seed each, DDP on 2x T4, fp32
     "PraNet-V2": ["e733ff21", "65d742b1", "0ddfed1b"],
     "SegDINO": ["5fa721d1"],
     "V12-b": ["fb86a0e1", "8f89680e"],
     "R2-c": ["28d364fe", "77e8b315"],
-    "A1-noproto": ["87b2758d"],                                         # DANG without the prototype head
+    "A1-noproto": ["87b2758d", "fd024fb1"],                             # DANG without the prototype head; second run adds PolypDB
     "A2-nolora": ["27a7c9d3"],                                          # DANG without Conv-LoRA (fully frozen)
     "A3-pyramid-only": ["0afcc5a7"],                                    # neither Conv-LoRA nor prototype head
+    "A4-noampmix": ["619a3d31"],                                        # DANG without Fourier amplitude mixing
     "DANG": ["842016dd", "9963f524", "7e80a4ed"],                       # R2-b, the selected model; E1 adds PolypDB
 }
 DEPLOY_RUNS = ["55037939", "73f86fbe", "ba33170f"]   # one-host T4 latency: D3, D4, D5 (D5 adds SegDINO; later run wins)
 PUBLISHED = ["PraNet", "Polyp-PVT", "PraNet-V2", "SegDINO"]
-BASELINES = PUBLISHED + ["V12-b", "R2-c", "A1-noproto", "A2-nolora", "A3-pyramid-only"]
+BASELINES = PUBLISHED + ["V12-b", "R2-c", "A1-noproto", "A2-nolora", "A3-pyramid-only", "A4-noampmix"]
 FAIL = 50.0                                         # a frame "fails" when its Dice is below 50 %
 COHORTS = ["Kvasir", "CVC-ClinicDB", "CVC-ColonDB", "ETIS-LaribPolypDB", "CVC-300", "PolypGen", "PolypDB"]
 PRIMARY = ["CVC-ColonDB", "ETIS-LaribPolypDB", "PolypGen"]

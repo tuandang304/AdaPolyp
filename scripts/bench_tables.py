@@ -128,12 +128,14 @@ def ablation_rows():
 # trained parameters counted on the built models (requires_grad): 1,936,592 / 914,124 / 1,787,216 / 764,748
 COMPONENTS = [("\\textbf{AdaPolyp}", "DANG", 1.94), ("\\quad without prototype head", "A1-noproto", 0.91),
               ("\\quad without adapters (frozen encoder)", "A2-nolora", 1.79),
-              ("\\quad without adapters and prototype head", "A3-pyramid-only", 0.76)]
+              ("\\quad without adapters and prototype head", "A3-pyramid-only", 0.76),
+              ("\\quad without Fourier amplitude mixing", "A4-noampmix", 1.94)]
 
 
 def component_rows():
-    """Five-seed component ablation of DANG; the Delta columns are DANG minus the variant on the primary cohorts."""
-    six = COHORTS[:6]
+    """Five-seed component ablation of DANG; the Delta columns are DANG minus the variant on the primary cohorts.
+    PolypDB exists only for the variants scored on it; the others show the NA mark."""
+    six = COHORTS[:7]
     out = []
     for name, k, trained in COMPONENTS:
         cells = [cell(k, c) for c in six]

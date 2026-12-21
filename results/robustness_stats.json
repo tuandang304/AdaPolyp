@@ -1,0 +1,1397 @@
+{
+ "log_dir": "results/logs",
+ "rng_seed": 20260401,
+ "n_bootstrap": 10000,
+ "power_spec": {
+  "n_seeds": 5,
+  "df": 4,
+  "alpha_two_sided": 0.05,
+  "target_power": 0.8,
+  "min_detectable_d_z_80pct": 1.6819969659555547,
+  "exact_sign_flip_min_p_n5": 0.0625,
+  "note": "Exact two-sided sign-flip permutation test at n=5 has minimum p = 2/32 = 0.0625 (> 0.05), motivating parametric paired t-tests supplemented by bootstrap sensitivity analyses."
+ },
+ "comparisons": {
+  "PraNet": {
+   "CVC-ColonDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 380,
+    "delta": 8.746640971564878,
+    "per_seed_diffs": [
+     10.09452260794393,
+     7.01389447464517,
+     5.732945294445884,
+     12.063616537748487,
+     8.82822594304092
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 8.746655263157894,
+     "boot_mean": 8.733345920947368,
+     "boot_sd": 1.4107685927713272,
+     "ci95": [
+      6.057028157894735,
+      11.582113171052638
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 0.001431417350116689,
+     "p_welch": 0.0010341326160799816,
+     "sd_diff": 2.4955229901160463,
+     "d_z": 3.5049330365648697,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 4.197462097847524,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9840781005722428,
+     "p": 0.9551839243738173,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    }
+   },
+   "ETIS-LaribPolypDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 196,
+    "delta": 17.749441778643984,
+    "per_seed_diffs": [
+     18.72833224596232,
+     15.818070754830742,
+     17.71777848941312,
+     14.700393884654744,
+     21.782633518359
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 17.749450000000003,
+     "boot_mean": 17.740202893163264,
+     "boot_sd": 2.24097153331618,
+     "ci95": [
+      13.541390765306115,
+      22.249496173469378
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 0.0001340007338846902,
+     "p_welch": 2.0101789543861036e-05,
+     "sd_diff": 2.7501250795037797,
+     "d_z": 6.454048912512231,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 4.625702039723636,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9672934276473159,
+     "p": 0.8576147872949536,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    }
+   },
+   "PolypGen": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 1399,
+    "delta": 5.193119383376771,
+    "per_seed_diffs": [
+     6.067413820940303,
+     4.865393915790079,
+     3.999443877216251,
+     5.311593231533934,
+     5.721752071403287
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 5.193116225875626,
+     "boot_mean": 5.190211143230879,
+     "boot_sd": 0.5445543983603964,
+     "ci95": [
+      4.150088656182984,
+      6.279932448177267
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 0.000134044412198524,
+     "p_welch": 2.73363231791403e-05,
+     "sd_diff": 0.8046962984900465,
+     "d_z": 6.453514690102685,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 1.3534967325759237,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9652041791985895,
+     "p": 0.8436722692592347,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    },
+    "cluster_bootstrap": {
+     "n_replicates": 10000,
+     "n_clusters": 6,
+     "cluster_sizes": {
+      "OOD_C1_Paris": 248,
+      "OOD_C2_Padova": 266,
+      "OOD_C3_Aviano": 455,
+      "OOD_C4_Oslo": 143,
+      "OOD_C5_Oxford": 204,
+      "OOD_C6_Alexandria": 83
+     },
+     "boot_mean": 5.407648250008491,
+     "boot_sd": 1.7703832349534772,
+     "ci95": [
+      2.5691024062282266,
+      9.457546307121522
+     ],
+     "p_le_zero": 0.0,
+     "note": "Only 6 clusters; percentile CI is coarse and sensitive to cluster-size imbalance."
+    }
+   },
+   "PolypDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 1376,
+    "delta": 5.014162611205944,
+    "per_seed_diffs": [
+     6.001808308835663,
+     4.047845735382282,
+     4.393692966399911,
+     5.395311507623276,
+     5.232154537788588
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 5.01416976744186,
+     "boot_mean": 5.020099993866279,
+     "boot_sd": 0.5002106154725602,
+     "ci95": [
+      4.053681845930238,
+      6.01424667877907
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 0.00014205605285325885,
+     "p_welch": 5.838392889960829e-05,
+     "sd_diff": 0.7885096495873063,
+     "d_z": 6.359037728745969,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 1.3262708382325268,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.954136316784391,
+     "p": 0.7666776251588825,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    },
+    "cluster_bootstrap": {
+     "n_replicates": 10000,
+     "n_clusters": 6,
+     "cluster_sizes": {
+      "NBI": 146,
+      "SE_WLI": 30,
+      "VN_BLI": 70,
+      "VN_FICE": 70,
+      "VN_LCI": 60,
+      "VN_WLI": 1000
+     },
+     "boot_mean": 6.54468675176838,
+     "boot_sd": 3.4044526847098484,
+     "ci95": [
+      2.8359744253878447,
+      14.113472705627709
+     ],
+     "p_le_zero": 0.0,
+     "note": "Only 6 clusters; percentile CI is coarse and sensitive to cluster-size imbalance."
+    }
+   }
+  },
+  "Polyp-PVT": {
+   "CVC-ColonDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 380,
+    "delta": 0.23443206508255515,
+    "per_seed_diffs": [
+     1.9441725670729681,
+     -1.3662673302581965,
+     1.0279987576606118,
+     0.4470628218416408,
+     -0.8808064909042486
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 0.23441736842105276,
+     "boot_mean": 0.22444868263157924,
+     "boot_sd": 0.830352561756079,
+     "ci95": [
+      -1.3768358026315812,
+      1.869210513157895
+     ],
+     "p_le_zero": 0.3936
+    },
+    "paired_t_power": {
+     "p_paired_t": 0.719630667082938,
+     "p_welch": 0.684465354586668,
+     "sd_diff": 1.3605300538245588,
+     "d_z": 0.1723093616517679,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 2.2884074226242554,
+     "exact_sign_flip_p": 0.6875,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9563120546331991,
+     "p": 0.7820980882344932,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    }
+   },
+   "ETIS-LaribPolypDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 196,
+    "delta": 6.6468416893178475,
+    "per_seed_diffs": [
+     8.756888932466097,
+     4.70431302570978,
+     7.577135684334678,
+     6.862233795636797,
+     5.333637008441883
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 6.646847959183672,
+     "boot_mean": 6.648058322755102,
+     "boot_sd": 1.3025202033055459,
+     "ci95": [
+      4.220316607142855,
+      9.350635637755108
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 0.000836904354394003,
+     "p_welch": 0.00012180570187323869,
+     "sd_diff": 1.647882291591234,
+     "d_z": 4.033565821560896,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 2.771733014708342,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9634607649427168,
+     "p": 0.8318527980700572,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    }
+   },
+   "PolypGen": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 1399,
+    "delta": 1.9975723553423932,
+    "per_seed_diffs": [
+     2.399616272507245,
+     2.837663138520483,
+     1.3660951015869642,
+     1.8377393373194622,
+     1.5467479267778117
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 1.9975671193709792,
+     "boot_mean": 1.995605223845604,
+     "boot_sd": 0.4489488256762864,
+     "ci95": [
+      1.1300474731951435,
+      2.87299964617584
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 0.0018661767228122415,
+     "p_welch": 0.0007007993822276319,
+     "sd_diff": 0.6113396388999803,
+     "d_z": 3.267532854464899,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 1.0282714177981314,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9375888259737629,
+     "p": 0.6489453664863813,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    },
+    "cluster_bootstrap": {
+     "n_replicates": 10000,
+     "n_clusters": 6,
+     "cluster_sizes": {
+      "OOD_C1_Paris": 248,
+      "OOD_C2_Padova": 266,
+      "OOD_C3_Aviano": 455,
+      "OOD_C4_Oslo": 143,
+      "OOD_C5_Oxford": 204,
+      "OOD_C6_Alexandria": 83
+     },
+     "boot_mean": 2.0921432641483073,
+     "boot_sd": 1.1875548644040248,
+     "ci95": [
+      0.33134550403995144,
+      4.938921274276593
+     ],
+     "p_le_zero": 0.0066,
+     "note": "Only 6 clusters; percentile CI is coarse and sensitive to cluster-size imbalance."
+    }
+   },
+   "PolypDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 1376,
+    "delta": 2.759544380786457,
+    "per_seed_diffs": [
+     3.3812899318644583,
+     2.830645478458095,
+     2.371344814324914,
+     3.035578533273693,
+     2.1788631460111247
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 2.7595454941860464,
+     "boot_mean": 2.754165852718023,
+     "boot_sd": 0.3606481502618898,
+     "ci95": [
+      2.060434963662789,
+      3.4774732703488422
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 0.00022669310743550188,
+     "p_welch": 3.1859656961064706e-05,
+     "sd_diff": 0.4888014294004981,
+     "d_z": 5.645532551267218,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 0.822162521206376,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9633067082836282,
+     "p": 0.8308011148881245,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    },
+    "cluster_bootstrap": {
+     "n_replicates": 10000,
+     "n_clusters": 6,
+     "cluster_sizes": {
+      "NBI": 146,
+      "SE_WLI": 30,
+      "VN_BLI": 70,
+      "VN_FICE": 70,
+      "VN_LCI": 60,
+      "VN_WLI": 1000
+     },
+     "boot_mean": 3.407204805965526,
+     "boot_sd": 1.6029362052704943,
+     "ci95": [
+      1.5455570763808932,
+      7.254868504290477
+     ],
+     "p_le_zero": 0.0,
+     "note": "Only 6 clusters; percentile CI is coarse and sensitive to cluster-size imbalance."
+    }
+   }
+  },
+  "PraNet-V2": {
+   "CVC-ColonDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 380,
+    "delta": 4.470695841796345,
+    "per_seed_diffs": [
+     3.7166923764795,
+     5.280830000950971,
+     4.626115582176354,
+     6.590768220371984,
+     2.1390730290029154
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 4.470691578947369,
+     "boot_mean": 4.452726271105264,
+     "boot_sd": 1.0085090196685647,
+     "ci95": [
+      2.5214705789473717,
+      6.487910250000002
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 0.0039314955781482456,
+     "p_welch": 0.002692836438861671,
+     "sd_diff": 1.6718377394933461,
+     "d_z": 2.6741206614651483,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 2.8120260053978012,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9955882938278169,
+     "p": 0.9951410695826254,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    }
+   },
+   "ETIS-LaribPolypDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 196,
+    "delta": 7.2918483005773655,
+    "per_seed_diffs": [
+     8.293178452495567,
+     7.703453039006121,
+     7.310771222646068,
+     6.5514529012482825,
+     6.600385887490788
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 7.291848979591838,
+     "boot_mean": 7.322587812551019,
+     "boot_sd": 1.315862328274525,
+     "ci95": [
+      4.784730459183675,
+      9.960298086734687
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 2.5300402101399e-05,
+     "p_welch": 7.910558164899328e-07,
+     "sd_diff": 0.7414081579798567,
+     "d_z": 9.835133619848135,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 1.2470462722568156,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9220555988046374,
+     "p": 0.5432865992910292,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    }
+   },
+   "PolypGen": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 1399,
+    "delta": 3.4435433460724907,
+    "per_seed_diffs": [
+     2.85650852848066,
+     3.535907455090296,
+     4.13145607570803,
+     3.6044185656961076,
+     3.0894261053873606
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 3.4435423874195856,
+     "boot_mean": 3.4435588265332377,
+     "boot_sd": 0.5165454847161463,
+     "ci95": [
+      2.4651893602573267,
+      4.473996025732667
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 9.921771581318409e-05,
+     "p_welch": 0.00011764339408653909,
+     "sd_diff": 0.49437960762296396,
+     "d_z": 6.965383063895894,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 0.831545000052123,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9657491798998634,
+     "p": 0.847333997604002,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    },
+    "cluster_bootstrap": {
+     "n_replicates": 10000,
+     "n_clusters": 6,
+     "cluster_sizes": {
+      "OOD_C1_Paris": 248,
+      "OOD_C2_Padova": 266,
+      "OOD_C3_Aviano": 455,
+      "OOD_C4_Oslo": 143,
+      "OOD_C5_Oxford": 204,
+      "OOD_C6_Alexandria": 83
+     },
+     "boot_mean": 3.601856298030562,
+     "boot_sd": 1.505283625286972,
+     "ci95": [
+      1.309351612177908,
+      7.067743157920745
+     ],
+     "p_le_zero": 0.0,
+     "note": "Only 6 clusters; percentile CI is coarse and sensitive to cluster-size imbalance."
+    }
+   },
+   "PolypDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 1376,
+    "delta": 4.442356862717446,
+    "per_seed_diffs": [
+     4.021911407608059,
+     3.44964431272669,
+     6.928319029894993,
+     4.162726277266913,
+     3.649183286090576
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 4.442356976744186,
+     "boot_mean": 4.436844310973837,
+     "boot_sd": 0.6966008320879512,
+     "ci95": [
+      3.2141109484011636,
+      5.925240625000006
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 0.002189410472950037,
+     "p_welch": 0.002162287326447738,
+     "sd_diff": 1.4185889178377087,
+     "d_z": 3.131532191502476,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 2.3860622557411997,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.7372010063438006,
+     "p": 0.022556789836298555,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    },
+    "cluster_bootstrap": {
+     "n_replicates": 10000,
+     "n_clusters": 6,
+     "cluster_sizes": {
+      "NBI": 146,
+      "SE_WLI": 30,
+      "VN_BLI": 70,
+      "VN_FICE": 70,
+      "VN_LCI": 60,
+      "VN_WLI": 1000
+     },
+     "boot_mean": 5.746954512267478,
+     "boot_sd": 3.3306094053733246,
+     "ci95": [
+      1.8431942185535746,
+      13.761356934419528
+     ],
+     "p_le_zero": 0.0003,
+     "note": "Only 6 clusters; percentile CI is coarse and sensitive to cluster-size imbalance."
+    }
+   }
+  },
+  "SegDINO": {
+   "CVC-ColonDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 380,
+    "delta": 29.214552624464392,
+    "per_seed_diffs": [
+     26.32369571865538,
+     33.33593135629985,
+     29.92694858051049,
+     33.57873819730216,
+     22.907449269554085
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 29.214546842105264,
+     "boot_mean": 29.235929063210527,
+     "boot_sd": 2.3457067301100842,
+     "ci95": [
+      24.723806578947375,
+      33.89065264473684
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 0.0001428852405921276,
+     "p_welch": 0.00013221717195689643,
+     "sd_diff": 4.600977959710477,
+     "d_z": 6.349639767955498,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 7.7388309686614,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9114362194420195,
+     "p": 0.4762692002916633,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    }
+   },
+   "ETIS-LaribPolypDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 196,
+    "delta": 39.48952883744263,
+    "per_seed_diffs": [
+     37.89630954193896,
+     41.65304518890671,
+     39.3483549607322,
+     41.87793704079397,
+     36.67199745484133
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 39.48953163265306,
+     "boot_mean": 39.505968997040824,
+     "boot_sd": 2.6165697906444367,
+     "ci95": [
+      34.41614380102041,
+      44.76620385204082
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 2.6777743946348424e-06,
+     "p_welch": 3.132779389493019e-06,
+     "sd_diff": 2.2848445038920175,
+     "d_z": 17.283245652023993,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 3.843101523226598,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9131725170930343,
+     "p": 0.48688809402866456,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    }
+   },
+   "PolypGen": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 1399,
+    "delta": 19.938257945827775,
+    "per_seed_diffs": [
+     19.349883167974767,
+     20.78489257140255,
+     19.588552501948584,
+     21.15846466621847,
+     18.809496821594507
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 19.938258327376698,
+     "boot_mean": 19.945814517355256,
+     "boot_sd": 0.7976319945082537,
+     "ci95": [
+      18.37765147605432,
+      21.51919491422446
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 1.4747581290651632e-06,
+     "p_welch": 9.725820021994915e-07,
+     "sd_diff": 0.9935133469135466,
+     "d_z": 20.068434921149336,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 1.671086435144934,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9216236796895133,
+     "p": 0.5404680716789145,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    },
+    "cluster_bootstrap": {
+     "n_replicates": 10000,
+     "n_clusters": 6,
+     "cluster_sizes": {
+      "OOD_C1_Paris": 248,
+      "OOD_C2_Padova": 266,
+      "OOD_C3_Aviano": 455,
+      "OOD_C4_Oslo": 143,
+      "OOD_C5_Oxford": 204,
+      "OOD_C6_Alexandria": 83
+     },
+     "boot_mean": 20.15811900861368,
+     "boot_sd": 2.261643170329969,
+     "ci95": [
+      16.207692979743282,
+      25.185311735811545
+     ],
+     "p_le_zero": 0.0,
+     "note": "Only 6 clusters; percentile CI is coarse and sensitive to cluster-size imbalance."
+    }
+   },
+   "PolypDB": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "n_seeds": 5,
+    "n_images": 1376,
+    "delta": 17.44815514446005,
+    "per_seed_diffs": [
+     18.34750690387004,
+     17.668794667207834,
+     17.264777662319602,
+     16.291319326944887,
+     17.668377161957878
+    ],
+    "hierarchical_bootstrap": {
+     "n_replicates": 10000,
+     "observed_delta_per_image": 17.4481574127907,
+     "boot_mean": 17.45419630982558,
+     "boot_sd": 0.606865467908302,
+     "ci95": [
+      16.267518012354657,
+      18.652482808866292
+     ],
+     "p_le_zero": 0.0
+    },
+    "paired_t_power": {
+     "p_paired_t": 8.376907938099388e-07,
+     "p_welch": 2.2191423887903438e-07,
+     "sd_diff": 0.7546372527223222,
+     "d_z": 23.121248098363235,
+     "alpha": 0.05,
+     "power": 0.8,
+     "min_detectable_d_z_80pct": 1.6819969659555547,
+     "min_detectable_diff_80pct": 1.2692975694759812,
+     "exact_sign_flip_p": 0.0625,
+     "exact_sign_flip_min_p": 0.0625,
+     "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+    },
+    "shapiro_wilk": {
+     "w": 0.9410803067278174,
+     "p": 0.673585936581369,
+     "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+    },
+    "cluster_bootstrap": {
+     "n_replicates": 10000,
+     "n_clusters": 6,
+     "cluster_sizes": {
+      "NBI": 146,
+      "SE_WLI": 30,
+      "VN_BLI": 70,
+      "VN_FICE": 70,
+      "VN_LCI": 60,
+      "VN_WLI": 1000
+     },
+     "boot_mean": 18.922480394192874,
+     "boot_sd": 3.1946296778797207,
+     "ci95": [
+      15.218504733452598,
+      25.9433040289855
+     ],
+     "p_le_zero": 0.0,
+     "note": "Only 6 clusters; percentile CI is coarse and sensitive to cluster-size imbalance."
+    }
+   }
+  }
+ },
+ "ablation_a1_noproto": {
+  "CVC-ColonDB": {
+   "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "n_seeds": 5,
+   "n_images": 380,
+   "delta": 0.6883837496915077,
+   "per_seed_diffs": [
+    1.20179823935986,
+    0.11877136302041436,
+    1.3680623349046215,
+    0.024672892981641326,
+    0.7286139181910016
+   ],
+   "hierarchical_bootstrap": {
+    "n_replicates": 10000,
+    "observed_delta_per_image": 0.6883868421052632,
+    "boot_mean": 0.687140709894737,
+    "boot_sd": 0.456921763486168,
+    "ci95": [
+     -0.21403952631579004,
+     1.588787855263162
+    ],
+    "p_le_zero": 0.065
+   },
+   "paired_t_power": {
+    "p_paired_t": 0.0653408660055259,
+    "p_welch": 0.07320304168207274,
+    "sd_diff": 0.6107671930080839,
+    "d_z": 1.1270804286346083,
+    "alpha": 0.05,
+    "power": 0.8,
+    "min_detectable_d_z_80pct": 1.6819969659555547,
+    "min_detectable_diff_80pct": 1.0273085655447878,
+    "exact_sign_flip_p": 0.0625,
+    "exact_sign_flip_min_p": 0.0625,
+    "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+   },
+   "shapiro_wilk": {
+    "w": 0.8928992854728054,
+    "p": 0.3718922878723374,
+    "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+   },
+   "adapolyp_secondary": {
+    "bf1": {
+     "n": 5,
+     "mean": 47.51661202792718,
+     "sd": 0.28480521655894114,
+     "min": 47.16916978684825,
+     "max": 47.755157607081145,
+     "seeds": [
+      47.66879055118332,
+      47.24724041830124,
+      47.74270177622197,
+      47.755157607081145,
+      47.16916978684825
+     ]
+    },
+    "hd95": {
+     "n": 5,
+     "mean": 34.67816478155387,
+     "sd": 1.1855497982595928,
+     "min": 33.1711010147704,
+     "max": 36.01619149422115,
+     "seeds": [
+      36.01619149422115,
+      35.45408331988086,
+      33.1711010147704,
+      33.752488364807334,
+      34.99695971408961
+     ]
+    },
+    "fail_rate": {
+     "n": 5,
+     "mean": 10.631578947368421,
+     "sd": 0.5129891760425772,
+     "min": 10.0,
+     "max": 11.31578947368421,
+     "seeds": [
+      10.789473684210527,
+      10.263157894736842,
+      10.789473684210527,
+      11.31578947368421,
+      10.0
+     ]
+    }
+   },
+   "a1_noproto_secondary": {
+    "bf1": {
+     "n": 5,
+     "mean": 46.9435486881831,
+     "sd": 0.5262894537399962,
+     "min": 46.07056332726638,
+     "max": 47.45611126438735,
+     "seeds": [
+      47.13130614563398,
+      46.07056332726638,
+      47.15821490378714,
+      47.45611126438735,
+      46.90154779984064
+     ]
+    },
+    "hd95": {
+     "n": 5,
+     "mean": 37.134834179206216,
+     "sd": 2.6056077096428747,
+     "min": 32.94916782586253,
+     "max": 39.21588750615623,
+     "seeds": [
+      36.239726908332315,
+      38.58083145664107,
+      38.688557199038925,
+      32.94916782586253,
+      39.21588750615623
+     ]
+    },
+    "fail_rate": {
+     "n": 5,
+     "mean": 11.421052631578947,
+     "sd": 1.1856716132704006,
+     "min": 9.473684210526317,
+     "max": 12.368421052631579,
+     "seeds": [
+      12.368421052631579,
+      11.578947368421053,
+      12.368421052631579,
+      9.473684210526317,
+      11.31578947368421
+     ]
+    }
+   },
+   "secondary_delta": {
+    "bf1": 0.5730633397440812,
+    "hd95": -2.456669397652348,
+    "fail_rate": -0.7894736842105257
+   }
+  },
+  "ETIS-LaribPolypDB": {
+   "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "n_seeds": 5,
+   "n_images": 196,
+   "delta": 0.9516766953019016,
+   "per_seed_diffs": [
+    2.545931134278746,
+    -0.8612153120180039,
+    1.1030734899467234,
+    0.7564514911999396,
+    1.2141426731021028
+   ],
+   "hierarchical_bootstrap": {
+    "n_replicates": 10000,
+    "observed_delta_per_image": 0.9516836734693879,
+    "boot_mean": 0.9588492588775512,
+    "boot_sd": 0.6037172880647796,
+    "ci95": [
+     -0.16361033163264857,
+     2.205805025510204
+    ],
+    "p_le_zero": 0.0476
+   },
+   "paired_t_power": {
+    "p_paired_t": 0.15617813858335258,
+    "p_welch": 0.06521183776283529,
+    "sd_diff": 1.2204657825651815,
+    "d_z": 0.7797651592506448,
+    "alpha": 0.05,
+    "power": 0.8,
+    "min_detectable_d_z_80pct": 1.6819969659555547,
+    "min_detectable_diff_80pct": 2.052819743327207,
+    "exact_sign_flip_p": 0.1875,
+    "exact_sign_flip_min_p": 0.0625,
+    "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+   },
+   "shapiro_wilk": {
+    "w": 0.9467012792268321,
+    "p": 0.7136143052407744,
+    "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+   },
+   "adapolyp_secondary": {
+    "bf1": {
+     "n": 5,
+     "mean": 56.187691752214846,
+     "sd": 0.6301108672521261,
+     "min": 55.73546008698679,
+     "max": 57.187990499163995,
+     "seeds": [
+      57.187990499163995,
+      55.78570517579209,
+      56.439293451025854,
+      55.73546008698679,
+      55.790009548105516
+     ]
+    },
+    "hd95": {
+     "n": 5,
+     "mean": 31.02488741620408,
+     "sd": 3.6894800331510726,
+     "min": 25.962553514336683,
+     "max": 34.734556531243946,
+     "seeds": [
+      29.30148325814601,
+      34.48111898672472,
+      30.644724790569036,
+      34.734556531243946,
+      25.962553514336683
+     ]
+    },
+    "fail_rate": {
+     "n": 5,
+     "mean": 7.244897959183673,
+     "sd": 1.2180955496238086,
+     "min": 6.122448979591836,
+     "max": 9.183673469387756,
+     "seeds": [
+      6.63265306122449,
+      9.183673469387756,
+      6.63265306122449,
+      7.653061224489796,
+      6.122448979591836
+     ]
+    }
+   },
+   "a1_noproto_secondary": {
+    "bf1": {
+     "n": 5,
+     "mean": 55.3455406794266,
+     "sd": 0.379667062845762,
+     "min": 54.90042233472965,
+     "max": 55.84696996174529,
+     "seeds": [
+      54.90042233472965,
+      55.84696996174529,
+      55.25640350401277,
+      55.60541060301576,
+      55.118496993629506
+     ]
+    },
+    "hd95": {
+     "n": 5,
+     "mean": 34.24790794848652,
+     "sd": 2.5593486778634915,
+     "min": 31.25984892595882,
+     "max": 37.10260186630672,
+     "seeds": [
+      36.12368430101263,
+      31.25984892595882,
+      31.947235093399982,
+      37.10260186630672,
+      34.80616955575445
+     ]
+    },
+    "fail_rate": {
+     "n": 5,
+     "mean": 8.367346938775508,
+     "sd": 0.9268317410502531,
+     "min": 7.142857142857142,
+     "max": 9.183673469387756,
+     "seeds": [
+      9.183673469387756,
+      7.653061224489796,
+      9.183673469387756,
+      8.673469387755102,
+      7.142857142857142
+     ]
+    }
+   },
+   "secondary_delta": {
+    "bf1": 0.8421510727882477,
+    "hd95": -3.2230205322824403,
+    "fail_rate": -1.1224489795918355
+   }
+  },
+  "PolypGen": {
+   "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "n_seeds": 5,
+   "n_images": 1399,
+   "delta": 0.21229028649643453,
+   "per_seed_diffs": [
+    0.17883203152817373,
+    0.4277895997941812,
+    -0.24704565811404677,
+    0.40322092867022263,
+    0.2986545306036419
+   ],
+   "hierarchical_bootstrap": {
+    "n_replicates": 10000,
+    "observed_delta_per_image": 0.21228934953538248,
+    "boot_mean": 0.2139435402287349,
+    "boot_sd": 0.20926821532236842,
+    "ci95": [
+     -0.204160310936383,
+     0.622608191565404
+    ],
+    "p_le_zero": 0.1501
+   },
+   "paired_t_power": {
+    "p_paired_t": 0.15937581381153937,
+    "p_welch": 0.19042361472418926,
+    "sd_diff": 0.27498282294064713,
+    "d_z": 0.7720128996648482,
+    "alpha": 0.05,
+    "power": 0.8,
+    "min_detectable_d_z_80pct": 1.6819969659555547,
+    "min_detectable_diff_80pct": 0.462520273876062,
+    "exact_sign_flip_p": 0.1875,
+    "exact_sign_flip_min_p": 0.0625,
+    "sign_flip_note": "With n=5 paired seeds, exact two-sided sign-flip p >= 2/32 = 0.0625 and cannot reach 0.05."
+   },
+   "shapiro_wilk": {
+    "w": 0.8354355954813163,
+    "p": 0.15269519172372326,
+    "note": "Descriptive only; Shapiro-Wilk has very low power at n=5."
+   },
+   "cluster_bootstrap": {
+    "n_replicates": 10000,
+    "n_clusters": 6,
+    "cluster_sizes": {
+     "OOD_C1_Paris": 248,
+     "OOD_C2_Padova": 266,
+     "OOD_C3_Aviano": 455,
+     "OOD_C4_Oslo": 143,
+     "OOD_C5_Oxford": 204,
+     "OOD_C6_Alexandria": 83
+    },
+    "boot_mean": 0.22475918799841083,
+    "boot_sd": 0.2768348867128833,
+    "ci95": [
+     -0.31412333021223326,
+     0.8027632820731148
+    ],
+    "p_le_zero": 0.1922,
+    "note": "Only 6 clusters; percentile CI is coarse and sensitive to cluster-size imbalance."
+   },
+   "adapolyp_secondary": {
+    "bf1": {
+     "n": 5,
+     "mean": 55.1889346307709,
+     "sd": 0.18778324129368368,
+     "min": 54.920837448990014,
+     "max": 55.41810046190445,
+     "seeds": [
+      55.41810046190445,
+      55.22978165129511,
+      54.920837448990014,
+      55.27454119909334,
+      55.10141239257162
+     ]
+    },
+    "hd95": {
+     "n": 5,
+     "mean": 33.59589029136909,
+     "sd": 0.5580620823054978,
+     "min": 33.0652340736507,
+     "max": 34.50819906995262,
+     "seeds": [
+      33.623198129896934,
+      33.0652340736507,
+      33.545455214548916,
+      34.50819906995262,
+      33.23736496879631
+     ]
+    },
+    "fail_rate": {
+     "n": 5,
+     "mean": 8.120085775553967,
+     "sd": 0.481095601728773,
+     "min": 7.433881343817012,
+     "max": 8.720514653323802,
+     "seeds": [
+      8.720514653323802,
+      8.14867762687634,
+      7.934238741958542,
+      8.36311651179414,
+      7.433881343817012
+     ]
+    }
+   },
+   "a1_noproto_secondary": {
+    "bf1": {
+     "n": 5,
+     "mean": 55.07659626341926,
+     "sd": 0.28220483859688533,
+     "min": 54.775111950205755,
+     "max": 55.48937223809229,
+     "seeds": [
+      55.09942665343577,
+      54.854994145614256,
+      55.48937223809229,
+      54.775111950205755,
+      55.164076329748234
+     ]
+    },
+    "hd95": {
+     "n": 5,
+     "mean": 34.34886573643017,
+     "sd": 1.44732591069914,
+     "min": 32.791813322420445,
+     "max": 36.63223140692289,
+     "seeds": [
+      34.124024636576195,
+      34.6294240585405,
+      32.791813322420445,
+      36.63223140692289,
+      33.566835257690826
+     ]
+    },
+    "fail_rate": {
+     "n": 5,
+     "mean": 8.32022873481058,
+     "sd": 0.3835999389563612,
+     "min": 7.934238741958542,
+     "max": 8.9349535382416,
+     "seeds": [
+      8.36311651179414,
+      8.291636883488206,
+      8.077197998570407,
+      8.9349535382416,
+      7.934238741958542
+     ]
+    }
+   },
+   "secondary_delta": {
+    "bf1": 0.11233836735164004,
+    "hd95": -0.7529754450610824,
+    "fail_rate": -0.2001429592566133
+   }
+  }
+ }
+}

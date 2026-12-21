@@ -5,7 +5,7 @@ Code, evaluation logs and table scripts for the paper by Thanh-Tuan Dang and Phu
 AdaPolyp adapts a frozen DINOv3 ViT-S/16 encoder with convolutional bottleneck adapters, decodes a four-scale token
 pyramid with a scale-aware decoder, and adds a dual-prototype margin head. It trains 1.94M of its 23.5M parameters.
 Trained on the standard Kvasir-SEG + CVC-ClinicDB split, it reaches 89.8% mean Dice on 1,376 held-out PolypDB frames,
-against 86.7% for the strongest retrained model, Polyp-PVT. A frame takes 9.4 ms on an NVIDIA T4 with FP16 weights and
+against 87.1% for the strongest retrained model, Polyp-PVT. A frame takes 9.4 ms on an NVIDIA T4 with FP16 weights and
 CUDA graphs.
 
 The Python package is called `dang`, the project's working name; in the code and logs AdaPolyp appears as `dang` or
@@ -22,6 +22,8 @@ The Python package is called `dang`, the project's working name; in the code and
 | `src/dang/bench/official/` | the compared models' network code, copied from the authors' repositories (commits in `PROVENANCE.md`) |
 | `src/dang/deploy_bench.py` | one-process latency benchmark of all models on one GPU (Table 8) |
 | `results/logs/` | evaluation lines (per seed, per image, configuration) of every run reported in the paper, one file per run |
+| `results/logs_superseded/`, `results/bench_metrics_original_hw.json` | the first Polyp-PVT and no-amplitude-mixing runs (Modal, Colab), replaced by Kaggle T4 reruns; both versions are compared in the appendix of the paper |
+| `REPRODUCIBILITY.md` | hardware, seeds, configuration, commands, package versions and runtime of every reported result |
 | `results/manifests/` | the frames kept in each evaluation cohort after deduplication |
 | `results/bench_metrics.json`, `results/tables/`, `results/figures/` | aggregated statistics, table rows and figures regenerated from `results/logs/` |
 | `scripts/` | aggregation, statistical tests, table and figure scripts |
@@ -67,22 +69,27 @@ uv run --locked python -m dang.train $S bench_polypdb=true bench_eval_cohorts=Po
 uv run --locked python -m dang.train $S v12_proto=false                    # without prototype head
 uv run --locked python -m dang.train $S v5_lora_blocks=0                   # without adapters (fully frozen encoder)
 uv run --locked python -m dang.train $S v12_proto=false v5_lora_blocks=0   # without both
+uv run --locked python -m dang.train $S amp_mix_prob=0 bench_polypdb=true  # without Fourier amplitude mixing
 
 # Decoder comparison (Table 7)
 uv run --locked python -m dang.train $S v12_decoder=dual v12_passe=true    # fg/bg decoder with PASSE
 uv run --locked python -m dang.train $S v12_decoder=query                  # query decoder
 
 # Compared models, retrained with their official recipes (Tables 2-5)
-for m in pranet polyp_pvt pranet_v2 segdino; do
+for m in pranet pranet_v2 segdino; do
   uv run --locked python -m dang.train $S bench_model=$m bench_polypdb=true
+done
+for s in 42 43 44 45 46; do    # one seed on two GPUs (DDP, SyncBatchNorm, total batch size 16)
+  uv run --locked python -m dang.train bench_seeds=$s bench_model=polyp_pvt bench_ddp=true bench_polypdb=true
 done
 
 # Latency, MACs and parameters of every model on one GPU (Table 8, Fig. 5)
 uv run --locked python -m dang.train bench_only=true v12_cache_rope=true
 ```
 
-Under the official recipes, Polyp-PVT trains for 99 epochs in fp32. That took longer than a Kaggle T4 session, so the
-paper's Polyp-PVT seeds were trained on cloud GPUs of another type.
+Under the official recipe, Polyp-PVT trains for 99 epochs in fp32, about 14 hours per seed on one T4 and more than a
+Kaggle session allows. The paper's Polyp-PVT seeds were therefore trained on two T4s each (about 6 hours). See
+`REPRODUCIBILITY.md` for the hardware and runtime of every run.
 
 ## Reproducing the tables from the logs
 
@@ -92,6 +99,8 @@ statistics, the LaTeX table rows and Figs. 4 and 5 from those logs:
 ```bash
 uv run --locked python scripts/aggregate_bench.py      # -> results/bench_metrics.json (paired t, Welch, Wilcoxon, Holm)
 uv run --locked python scripts/bench_tables.py         # -> results/tables/tab_*_rows.tex
+uv run --locked python scripts/robustness_stats.py     # -> results/robustness_stats.json (bootstraps, power)
+uv run --locked python scripts/hardware_compare.py     # -> results/tables/tab_hw_rows.tex (original runs and reruns)
 uv run --locked python scripts/export_manifests.py     # -> results/manifests/<cohort>.txt
 uv run --locked --with matplotlib python scripts/per_centre.py         # -> results/figures/per_centre.pdf (Fig. 4)
 uv run --locked --with matplotlib python scripts/accuracy_latency.py   # -> results/figures/accuracy_latency.pdf (Fig. 5)

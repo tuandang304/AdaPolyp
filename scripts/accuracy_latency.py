@@ -30,7 +30,7 @@ POINTS = [  # group, label, deploy name, colour
     ("DANG", "AdaPolyp (ours)", "DANG (R2-b): token pyramid, SAD", PALETTE["red"]),
 ]
 
-OFFSET = {"SegDINO": (6, 0), "PraNet": (6, -2), "PraNet-V2": (6, -4), "Polyp-PVT": (6, -2), "V12-b": (2, -9),
+OFFSET = {"SegDINO": (6, 0), "PraNet": (6, -2), "PraNet-V2": (6, -4), "Polyp-PVT": (6, -2), "V12-b": (6, 6),
           "R2-c": (1, 8), "DANG": (-6, 0)}
 
 
@@ -47,7 +47,7 @@ def main():
                     elinewidth=0.9, capsize=0, zorder=3)
         dx, dy = OFFSET[g]
         ax.annotate(label, (x, mean[0]), xytext=(dx, dy), textcoords="offset points", fontsize=6.5,
-                    ha="right" if dx < 0 else ("center" if g == "V12-b" else "left"), va="center", color="black")
+                    ha="right" if dx < 0 else "left", va="center", color="black")
     ax.set_xlabel("T4 latency, batch 1, FP16 CUDA graph (ms)")
     ax.set_ylabel("Mean primary-cohort Dice (%)")
     ax.grid(alpha=0.3)
