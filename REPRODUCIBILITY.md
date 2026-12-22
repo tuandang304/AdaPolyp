@@ -9,7 +9,7 @@ This file documents the software versions, hardware, run IDs, seeds, commands, e
 | CPython | Runs |
 |---|---|
 | `3.13.15` | Kaggle T4 runs `842016dd`, `9963f524`, `87b2758d`, `27a7c9d3`, `0afcc5a7`, `fb86a0e1`, `8f89680e`, `28d364fe`, `77e8b315`, `2709562b`, `e733ff21`, `65d742b1`, `0ddfed1b`, `5fa721d1`, `55037939`, `73f86fbe`, `ba33170f`; local CPU eval-only runs `7e80a4ed`, `fd024fb1` |
-| `3.13.16` | Kaggle 2×T4 runs `8d12aafd`, `8ec0b1a9`, `bf3d0547`, `cf71ed4a`, `b07ab82e`, `619a3d31` |
+| `3.13.16` | Kaggle 2×T4 runs `8d12aafd`, `8ec0b1a9`, `bf3d0547`, `cf71ed4a`, `b07ab82e`, `619a3d31`; eval-only runs `eval27a7c9d3`, `eval0afcc5a7` |
 | `3.11.11` | Superseded Modal runs `48489f3c`, `7b7d6418`, `e41198e5` |
 | `3.13.18` | Superseded Colab run `951d48ef` |
 
@@ -45,6 +45,7 @@ Datasets download on first use (see `README.md`) and are deduplicated against th
 | AdaPolyp (`dang`, `R2-b`), Tables 2, 4 (PolypDB) | `7e80a4ed` | Local CPU (eval-only from `842016dd` + `9963f524` saved `*_fp16.pth`) | CPU fp32 from fp16 weights | 42-46 | `48m48s` (PolypDB + ETIS parity check) |
 | Ablation A1: no prototype head (`v12_proto=false`), Table 6 | `87b2758d` (6 cohorts), `fd024fb1` (PolypDB) | `87b2758d`: Kaggle 2× T4 (1 seed/GPU); `fd024fb1`: local CPU (eval-only) | `87b2758d`: fp16 AMP (`v5_vit_fp32=true`); `fd024fb1`: CPU fp32 from fp16 weights | 42-46 | `1h34m` (`26.1-28.9 min/seed`, `81.6 s/ep`); `44m59s` (`2,699 s` CPU eval) |
 | Ablation A2: no Conv-LoRA (`v5_lora_blocks=0`), Table 6 | `27a7c9d3` | Kaggle 2× T4 (1 seed/GPU) | fp16 AMP (`v5_vit_fp32=true`) | 42-46 (6 cohorts) | `54m30s` (`12.8-13.3 min/seed`, `39.1 s/ep`) |
+| Ablations A2 and A3, Table 6 (PolypDB) | `eval27a7c9d3` (A2), `eval0afcc5a7` (A3) | Kaggle 2× T4 (1 seed/GPU), eval-only from the saved `*_fp16.pth` of `27a7c9d3` and `0afcc5a7` | T4 fp32 from fp16 weights | 42-46 | `11m25s` (A2), `11m57s` (A3), PolypDB + ETIS parity check |
 | Ablation A3: pyramid + SAD only, Table 6 | `0afcc5a7` | Kaggle 2× T4 (1 seed/GPU) | fp16 AMP (`v5_vit_fp32=true`) | 42-46 (6 cohorts) | `55m01s` (`11.9-12.7 min/seed`, `37.0 s/ep`) |
 | Ablation A4: no Fourier amplitude mixing, Table 6 | `619a3d31` | Kaggle 2× T4 (1 seed/GPU) | fp16 AMP (`v5_vit_fp32=true`) | 42-46 (7 cohorts) | `2h07m` (`7,643 s`; `29.5-31.0 min/seed`, `91.0 s/ep`) |
 | Decoder variant `V12-b` (fg/bg + PASSE), Table 7 | `fb86a0e1` (s42), `8f89680e` (s43-46) | Kaggle 2× T4 (`fb86a0e1` 1 GPU; `8f89680e` 1 seed/GPU) | fp16 AMP (`v5_vit_fp32=true`) | 42, 43-46 (6 cohorts) | `39m47s` (`30.3 min`, `90.9 s/ep`); `1h34m` (`32.3-33.4 min/seed`, `98.5 s/ep`) |
@@ -98,6 +99,10 @@ uv run --locked python -m dang.train $S v12_proto=false bench_polypdb=true \
     bench_eval_cohorts=PolypDB bench_eval_weights=outputs bench_dump_seed=none   # A1 PolypDB eval-only (fd024fb1)
 uv run --locked python -m dang.train $S v5_lora_blocks=0                          # A2: no Conv-LoRA
 uv run --locked python -m dang.train $S v12_proto=false v5_lora_blocks=0          # A3: pyramid + SAD only
+uv run --locked python -m dang.train $S v5_lora_blocks=0 bench_polypdb=true \
+    bench_eval_cohorts=PolypDB bench_eval_weights=outputs bench_dump_seed=none   # A2 PolypDB eval-only (eval27a7c9d3)
+uv run --locked python -m dang.train $S v12_proto=false v5_lora_blocks=0 bench_polypdb=true \
+    bench_eval_cohorts=PolypDB bench_eval_weights=outputs bench_dump_seed=none   # A3 PolypDB eval-only (eval0afcc5a7)
 uv run --locked python -m dang.train $S amp_mix_prob=0 bench_polypdb=true         # A4: no Fourier amplitude mixing
 
 # Decoder comparison (Table 7)
@@ -160,6 +165,6 @@ Measured values come from the Kaggle run logs (`bench_summary` / `trained in` li
 
 ## 6. Known sources of non-determinism
 
-- **Mixed precision vs fp32 across model families**: AdaPolyp and its ablations train on T4 (`sm_75`) with fp16 AMP and `GradScaler`, keeping the frozen DINOv3 ViT-S/16 backbone in fp32 (`v5_vit_fp32=true`, because block-0 attention logits reach `~2.2e6` and overflow fp16). Checkpoints store fp16 tensors (`weights_dang_seed<N>_fp16.pth`). GPU evaluation runs fp16 autocast plus pure-fp16 weights (`v12_eval_half=true`); CPU eval-only runs (`7e80a4ed`, `fd024fb1`) upcast saved fp16 weights to fp32 (`v12_eval_half` applies only when `device.type == "cuda"`). On ETIS-LaribPolypDB, GPU vs CPU parity is within `<=0.0039` Dice percentage points. All retrained baselines (`pranet`, `polyp_pvt`, `pranet_v2`, `segdino`) train and evaluate in fp32 (`bench_official_amp=false`).
+- **Mixed precision vs fp32 across model families**: AdaPolyp and its ablations train on T4 (`sm_75`) with fp16 AMP and `GradScaler`, keeping the frozen DINOv3 ViT-S/16 backbone in fp32 (`v5_vit_fp32=true`, because block-0 attention logits reach `~2.2e6` and overflow fp16). Checkpoints store fp16 tensors (`weights_dang_seed<N>_fp16.pth`). GPU evaluation runs fp16 autocast plus pure-fp16 weights (`v12_eval_half=true`); CPU eval-only runs (`7e80a4ed`, `fd024fb1`) upcast saved fp16 weights to fp32 (`v12_eval_half` applies only when `device.type == "cuda"`). On ETIS-LaribPolypDB, GPU vs CPU parity is within `<=0.0039` Dice percentage points. The PolypDB scores of A2 and A3 (`eval27a7c9d3`, `eval0afcc5a7`) use the same fp32 evaluation on a T4; their ETIS scores match the training runs within `0.014` points, and A2 seeds 42-44 scored on both CPU and T4 agree on PolypDB to four decimals. All retrained baselines (`pranet`, `polyp_pvt`, `pranet_v2`, `segdino`) train and evaluate in fp32 (`bench_official_amp=false`).
 - **cuDNN and CUDA non-determinism**: `run_one_seed` (`src/dang/bench/runner.py`) seeds RNGs, but unlike the unused `protocol=dang` path in `src/dang/train.py`, `protocol=bench` does not set `torch.backends.cudnn.deterministic = True` or `torch.use_deterministic_algorithms(True)` (and does not apply PraNet-V2's `cudnn.enabled = False`). Backward passes through `F.interpolate` and cuDNN kernels produce run-to-run variation even on identical hardware: PraNet-V2 seed 46 trained twice on Kaggle T4 scored `76.69` ETIS / `86.12` PolypDB Dice in `65d742b1` vs `77.81` ETIS / `86.36` PolypDB Dice in `0ddfed1b`.
 - **Hardware and DDP batch-sharding differences for the same seed**: Different GPU architectures, Python/`numpy` minor versions, and switching from single-GPU `DataLoader(shuffle=True)` to 2-GPU `DistributedSampler` + `SyncBatchNorm` (`bench_ddp=true`, splitting global batch 16 into 2×8 shards) produce different scores for the same seed. For Polyp-PVT seed 42, micro Dice moved from `77.14` (`77.1440`) on Modal single-GPU (`48489f3c`, CPython `3.11.11`, `numpy 2.4.6`) to `74.66` (`74.6636`) on Kaggle 2×T4 DDP (`8d12aafd`, CPython `3.13.16`, `numpy 2.5.4`) on ETIS-LaribPolypDB, from `87.02` to `86.71` on PolypDB, and from `91.85` to `92.20` on Kvasir. The largest shift of a single seed is `7.3` points (seed 46 on ETIS, `70.69` to `77.96`); the five-seed means move by at most `1.4` points. `results/hardware_compare.csv` lists both versions.

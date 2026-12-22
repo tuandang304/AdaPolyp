@@ -39,8 +39,8 @@ GROUPS = {
     "V12-b": ["fb86a0e1", "8f89680e"],
     "R2-c": ["28d364fe", "77e8b315"],
     "A1-noproto": ["87b2758d", "fd024fb1"],                             # DANG without the prototype head; second run adds PolypDB
-    "A2-nolora": ["27a7c9d3"],                                          # DANG without Conv-LoRA (fully frozen)
-    "A3-pyramid-only": ["0afcc5a7"],                                    # neither Conv-LoRA nor prototype head
+    "A2-nolora": ["27a7c9d3", "eval27a7c9d3"],                          # DANG without Conv-LoRA (fully frozen); second log adds PolypDB
+    "A3-pyramid-only": ["0afcc5a7", "eval0afcc5a7"],                    # neither Conv-LoRA nor prototype head; second log adds PolypDB
     "A4-noampmix": ["619a3d31"],                                        # DANG without Fourier amplitude mixing
     "DANG": ["842016dd", "9963f524", "7e80a4ed"],                       # R2-b, the selected model; E1 adds PolypDB
 }
