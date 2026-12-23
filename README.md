@@ -22,7 +22,7 @@ The Python package is called `dang`, the project's working name; in the code and
 | `src/dang/bench/official/` | the compared models' network code, copied from the authors' repositories (commits in `PROVENANCE.md`) |
 | `src/dang/deploy_bench.py` | one-process latency benchmark of all models on one GPU (Table 8) |
 | `results/logs/` | evaluation lines (per seed, per image, configuration) of every run reported in the paper, one file per run |
-| `results/logs_superseded/`, `results/bench_metrics_original_hw.json` | the first Polyp-PVT and no-amplitude-mixing runs (Modal, Colab), replaced by Kaggle T4 reruns; both versions are compared in the appendix of the paper |
+| `results/logs_superseded/`, `results/bench_metrics_original_hw.json` | the first Polyp-PVT and no-amplitude-mixing runs (Modal, Colab), replaced by Kaggle T4 reruns; compared in `results/hardware_compare.csv` |
 | `REPRODUCIBILITY.md` | hardware, seeds, configuration, commands, package versions and runtime of every reported result |
 | `results/manifests/` | the frames kept in each evaluation cohort after deduplication |
 | `results/bench_metrics.json`, `results/tables/`, `results/figures/` | aggregated statistics, table rows and figures regenerated from `results/logs/` |
@@ -81,6 +81,11 @@ for m in pranet pranet_v2 segdino; do
 done
 for s in 42 43 44 45 46; do    # one seed on two GPUs (DDP, SyncBatchNorm, total batch size 16)
   uv run --locked python -m dang.train bench_seeds=$s bench_model=polyp_pvt bench_ddp=true bench_polypdb=true
+done
+
+for s in 42 43 44 45 46; do    # Polyp-PVT with AdaPolyp's Fourier amplitude mixing (Table 6, last row)
+  uv run --locked python -m dang.train bench_seeds=$s bench_model=polyp_pvt bench_ddp=true bench_polypdb=true \
+      bench_official_amp_mix=0.5 bench_dump_seed=none
 done
 
 # Latency, MACs and parameters of every model on one GPU (Table 8, Fig. 5)

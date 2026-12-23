@@ -9,7 +9,7 @@ This file documents the software versions, hardware, run IDs, seeds, commands, e
 | CPython | Runs |
 |---|---|
 | `3.13.15` | Kaggle T4 runs `842016dd`, `9963f524`, `87b2758d`, `27a7c9d3`, `0afcc5a7`, `fb86a0e1`, `8f89680e`, `28d364fe`, `77e8b315`, `2709562b`, `e733ff21`, `65d742b1`, `0ddfed1b`, `5fa721d1`, `55037939`, `73f86fbe`, `ba33170f`; local CPU eval-only runs `7e80a4ed`, `fd024fb1` |
-| `3.13.16` | Kaggle 2×T4 runs `8d12aafd`, `8ec0b1a9`, `bf3d0547`, `cf71ed4a`, `b07ab82e`, `619a3d31`; eval-only runs `eval27a7c9d3`, `eval0afcc5a7` |
+| `3.13.16` | Kaggle 2×T4 runs `8d12aafd`, `8ec0b1a9`, `bf3d0547`, `cf71ed4a`, `b07ab82e`, `619a3d31`, `dfa84b62`, `68485054`, `7d3530b9`, `fbf0cf6f`, `18d66423`; eval-only runs `eval27a7c9d3`, `eval0afcc5a7` |
 | `3.11.11` | Superseded Modal runs `48489f3c`, `7b7d6418`, `e41198e5` |
 | `3.13.18` | Superseded Colab run `951d48ef` |
 
@@ -54,15 +54,17 @@ Datasets download on first use (see `README.md`) and are deduplicated against th
 | PraNet-V2 (`pranet_v2`, 29 epochs), Tables 2-5, 8 | `e733ff21` (s42-43), `65d742b1` (s44-46), `0ddfed1b` (dup s46) | Kaggle 2× T4 (`e733ff21`, `65d742b1` 1 seed/GPU; `0ddfed1b` 1 GPU) | fp32 | 42-43 (`e733ff21`), 44-46 (`65d742b1`, s46 counted here), dup 46 (`0ddfed1b`) | `e733ff21`: timeout at `21,600 s` (`6h00m`) during s44/45 (`197.3`, `202.4 min`, `414.4 s/ep`); `65d742b1`: `8h23m` (`203.5-206.5 min/seed`, `423.4 s/ep`); `0ddfed1b`: `3h33m` (`203.9 min`, `421.8 s/ep`) |
 | SegDINO (`segdino`, 50 epochs, 256×256), Tables 2-5, 8 | `5fa721d1` | Kaggle 2× T4 (1 seed/GPU) | fp32 | 42-46 (7 cohorts) | `1h02m` (`17.2-17.4 min/seed` paired, `11.2 min` solo s46; `19.2 s/ep` mean) |
 | Polyp-PVT (`polyp_pvt`, 99 epochs), Tables 2-5, 8 | `8d12aafd` (s42), `8ec0b1a9` (s43), `bf3d0547` (s44), `cf71ed4a` (s45), `b07ab82e` (s46) | Kaggle 2× T4, DDP across both GPUs (`bench_ddp=true`, `SyncBatchNorm`, global batch 16 = 8/GPU) | fp32 (`bench_official_amp=false`) | 42 (`8d12aafd`), 43-46 (`8ec0b1a9`-`b07ab82e`) | `8d12aafd` `21,649 s` (`349.7 min` train); `8ec0b1a9` `21,178 s` (`343.6 min`); `bf3d0547` `21,239 s` (`345.4 min`); `cf71ed4a` `20,684 s` (`335.9 min`); `b07ab82e` `21,143 s` (`343.7 min`) |
+| Polyp-PVT with Fourier amplitude mixing (`bench_official_amp_mix=0.5`), Table 6 | `dfa84b62` (s42), `68485054` (s43), `7d3530b9` (s44), `fbf0cf6f` (s45), `18d66423` (s46) | Kaggle 2× T4, DDP as for Polyp-PVT | fp32 | 42-46 (7 cohorts) | `334.8-347.3 min` train per seed |
 | One-host latency & compute, Tables 7, 8, Fig. 5 | `55037939`, `73f86fbe`, `ba33170f` | Kaggle 1× T4 (`cuda:0` of 2× T4 kernel, single process) | Eager fp16 autocast, fp16 weights (`half`), CUDA-graph `half` | N/A (50 warm-up + 300 timed × 2 passes) | `22m49s`, `32m21s`, `12m34s` (`ba33170f` adds SegDINO and supplies final timings) |
 
 Notes:
+- **Polyp-PVT with amplitude mixing**: the official recipe plus the amplitude mixing of AdaPolyp at the same, untuned probability 0.5. Images are mixed once per batch over the global batch of 16, and the three training scales share the mixed batch. The draws come from a separate generator (seed `1000 * seed + epoch`), so the data order is that of the run without mixing. These runs were scored on PolypDB after the confirmatory test.
 - **Polyp-PVT DDP**: Only Polyp-PVT uses `bench_ddp=true` (`DistributedDataParallel` + `SyncBatchNorm` across both T4s, per-GPU batch 8 = official single-GPU batch 16, fp32, 99 epochs), because one seed on a single T4 (`~14 h`) exceeds Kaggle's `12 h` session limit. Rank 0 writes `ckpt_polyp_pvt_seed<N>.pt` after each epoch for resumption via `bench_resume_ckpt=<path>`.
 - **PraNet-V2 seed 46**: `scripts/aggregate_bench.py` reads `["e733ff21", "65d742b1", "0ddfed1b"]` in order and keeps the first summary per seed, so seeds 42-43 come from `e733ff21` and seeds 44-46 (including seed 46) come from `65d742b1`.
 
 ### Superseded runs
 
-These runs were replaced so that all reported models are trained on Kaggle T4s. Their logs are in `results/logs_superseded/`, their statistics in `results/bench_metrics_original_hw.json`. Both versions are compared in the paper's appendix.
+These runs were replaced so that all reported models are trained on Kaggle T4s. Their logs are in `results/logs_superseded/`, their statistics in `results/bench_metrics_original_hw.json`. `results/hardware_compare.csv` compares both versions.
 
 | Result | Run ID(s) | Hardware | Precision | Seeds | Runtime (wall-clock; train) |
 |---|---|---|---|---|---|
@@ -123,6 +125,12 @@ done
 #   uv run --locked python -m dang.train bench_model=polyp_pvt bench_seeds=42 bench_ddp=true bench_polypdb=true \
 #       bench_resume_ckpt=outputs/ckpt_polyp_pvt_seed42.pt
 
+# Polyp-PVT with Fourier amplitude mixing (Table 6, last row)
+for s in 42 43 44 45 46; do
+  uv run --locked python -m dang.train bench_model=polyp_pvt bench_seeds=$s bench_ddp=true bench_polypdb=true \
+      bench_official_amp_mix=0.5 bench_dump_seed=none
+done
+
 # One-host latency, GMACs, and parameter benchmark (Tables 7, 8, Fig. 5)
 uv run --locked python -m dang.train bench_only=true v12_cache_rope=true
 ```
@@ -160,6 +168,7 @@ Measured values come from the Kaggle run logs (`bench_summary` / `trained in` li
 | PraNet-V2 | 29 | 8 | `414.4-423.4 s` | `197.3-206.5 min` | Split: `~6h` (s42-43) + `8h23m` (s44-46) |
 | SegDINO (`256×256`) | 50 | 4 | `19.2 s` | `17.2-17.4 min` (paired), `11.2 min` (solo) | `1h02m` |
 | Polyp-PVT (`bench_ddp=true`, 2 GPUs/seed) | 99 | 16 (8/GPU) | `203-211 s` | `335.9-349.7 min` | `≈6 h` per seed (1 seed per kernel) |
+| Polyp-PVT with amplitude mixing (`bench_official_amp_mix=0.5`) | 99 | 16 (8/GPU) | `203-210 s` | `334.8-347.3 min` | `≈6 h` per seed (1 seed per kernel) |
 | Eval-only PolypDB + ETIS (5 seeds) | 0 | N/A | N/A | N/A | `45-49 min` on local CPU (`103-132 s/seed` in `619a3d31`; `61-100 s/seed` for baselines on T4) |
 | Latency benchmark (`bench_only=true`) | 0 | 1 / 8 | N/A | N/A | `12m34s-32m21s` |
 

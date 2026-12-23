@@ -42,11 +42,13 @@ GROUPS = {
     "A2-nolora": ["27a7c9d3", "eval27a7c9d3"],                          # DANG without Conv-LoRA (fully frozen); second log adds PolypDB
     "A3-pyramid-only": ["0afcc5a7", "eval0afcc5a7"],                    # neither Conv-LoRA nor prototype head; second log adds PolypDB
     "A4-noampmix": ["619a3d31"],                                        # DANG without Fourier amplitude mixing
+    "Polyp-PVT-ampmix": ["dfa84b62", "68485054", "7d3530b9", "fbf0cf6f", "18d66423"],  # official recipe + amplitude mixing, 2xT4
     "DANG": ["842016dd", "9963f524", "7e80a4ed"],                       # R2-b, the selected model; E1 adds PolypDB
 }
 DEPLOY_RUNS = ["55037939", "73f86fbe", "ba33170f"]   # one-host T4 latency: D3, D4, D5 (D5 adds SegDINO; later run wins)
 PUBLISHED = ["PraNet", "Polyp-PVT", "PraNet-V2", "SegDINO"]
-BASELINES = PUBLISHED + ["V12-b", "R2-c", "A1-noproto", "A2-nolora", "A3-pyramid-only", "A4-noampmix"]
+BASELINES = PUBLISHED + ["V12-b", "R2-c", "A1-noproto", "A2-nolora", "A3-pyramid-only", "A4-noampmix",
+                         "Polyp-PVT-ampmix"]
 FAIL = 50.0                                         # a frame "fails" when its Dice is below 50 %
 COHORTS = ["Kvasir", "CVC-ClinicDB", "CVC-ColonDB", "ETIS-LaribPolypDB", "CVC-300", "PolypGen", "PolypDB"]
 PRIMARY = ["CVC-ColonDB", "ETIS-LaribPolypDB", "PolypGen"]

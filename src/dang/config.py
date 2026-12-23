@@ -23,6 +23,7 @@ class ExperimentConfig:
     bench_dang_epochs: int = 20
     bench_num_workers: int = 2
     bench_official_amp: bool = False          # fp16 autocast in the official loop (off: every paper baseline ran fp32)
+    bench_official_amp_mix: float = 0.0       # Fourier amplitude mix (as amp_mix_prob) for the official loop; 0 = official recipe
     bench_ddp: bool = False                   # one official-recipe seed over all GPUs (DDP + SyncBatchNorm, same global batch)
     bench_resume_ckpt: str = ""               # continue the official loop from a ckpt_*.pt saved by an earlier run
     # evaluation only: directories holding weights_dang_seed<N>_fp16.pth from earlier runs, and the cohorts to score
