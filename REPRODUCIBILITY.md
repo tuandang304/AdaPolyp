@@ -143,6 +143,7 @@ uv run --locked python -m dang.train bench_only=true v12_cache_rope=true
 uv run --locked python scripts/aggregate_bench.py                      # -> results/bench_metrics.json
 uv run --locked python scripts/bench_tables.py                         # -> results/tables/tab_*_rows.tex (Tables 2-8)
 uv run --locked python scripts/robustness_stats.py                     # -> results/robustness_stats.json
+uv run --locked python scripts/failure_decomposition.py                # -> printed: gain over Polyp-PVT from failed frames (Section V-A)
 uv run --locked python scripts/hardware_compare.py                     # -> results/tables/tab_hw_rows.tex, results/hardware_compare.csv
 uv run --locked python scripts/export_manifests.py                     # -> results/manifests/<cohort>.txt
 uv run --locked --with matplotlib python scripts/per_centre.py         # -> results/figures/per_centre.pdf (Fig. 4)

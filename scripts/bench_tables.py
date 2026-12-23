@@ -150,7 +150,7 @@ def component_rows():
                 r = T[k][c]
                 star = "^{*}" if r.get("p_seed_holm", 1) < 0.05 else ""      # seed level only (frames are clustered)
                 deltas.append(f"${r['delta']:+.1f}{star}$")
-        out.append(f"{name} & {fmt(G.get(k, {}).get('params_m'))} & {trained:.2f} & " + " & ".join(cells) + " & "
+        out.append(f"{name} & {fmt(G.get(k, {}).get('params_m'))} & {trained:.3g} & " + " & ".join(cells) + " & "
                    + " & ".join(deltas) + " \\\\")
     return out
 

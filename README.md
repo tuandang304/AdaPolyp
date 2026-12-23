@@ -25,7 +25,7 @@ The Python package is called `dang`, the project's working name; in the code and
 | `results/logs_superseded/`, `results/bench_metrics_original_hw.json` | the first Polyp-PVT and no-amplitude-mixing runs (Modal, Colab), replaced by Kaggle T4 reruns; compared in `results/hardware_compare.csv` |
 | `REPRODUCIBILITY.md` | hardware, seeds, configuration, commands, package versions and runtime of every reported result |
 | `results/manifests/` | the frames kept in each evaluation cohort after deduplication |
-| `results/bench_metrics.json`, `results/tables/`, `results/figures/` | aggregated statistics, table rows and figures regenerated from `results/logs/` |
+| `results/bench_metrics.json`, `results/tables/`, `results/figures/` | aggregated statistics, table rows and figures regenerated from `results/logs/`; `arch_diagram.pdf` and `arch_modules.pdf` are Figs. 1 and 2 |
 | `scripts/` | aggregation, statistical tests, table and figure scripts |
 
 `model.py` and the `protocol="dang"` path of `train.py` (an earlier Kvasir stress-test protocol) come from earlier
@@ -105,6 +105,7 @@ statistics, the LaTeX table rows and Figs. 4 and 5 from those logs:
 uv run --locked python scripts/aggregate_bench.py      # -> results/bench_metrics.json (paired t, Welch, Wilcoxon, Holm)
 uv run --locked python scripts/bench_tables.py         # -> results/tables/tab_*_rows.tex
 uv run --locked python scripts/robustness_stats.py     # -> results/robustness_stats.json (bootstraps, power)
+uv run --locked python scripts/failure_decomposition.py # -> printed: gain over Polyp-PVT from failed frames (Section V-A)
 uv run --locked python scripts/hardware_compare.py     # -> results/tables/tab_hw_rows.tex (original runs and reruns)
 uv run --locked python scripts/export_manifests.py     # -> results/manifests/<cohort>.txt
 uv run --locked --with matplotlib python scripts/per_centre.py         # -> results/figures/per_centre.pdf (Fig. 4)
